@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 4‑Month Anniversary 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .card {
+      background: rgba(0,0,0,0.45);
+      border-radius: 26px;
+      padding: 34px;
+      max-width: 560px;
+      width: 92%;
+      text-align: center;
+      box-shadow: 0 25px 45px rgba(0,0,0,0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    h1 { font-size: 2.1rem; margin-bottom: 14px; }
+    p { font-size: 1.08rem; line-height: 1.65; white-space: pre-line; }
+    .choices button {
+      display: block;
+      width: 100%;
+      margin: 12px 0;
+      padding: 13px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 14px;
+      background: #f472b6;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .choices button:hover {
+      transform: scale(1.04);
+      background: #ec4899;
+    }
+    .next { background: #a855f7; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="card" id="mainContent">
+    <h1 id="title">💖 HAPPY 4‑MONTH ANNIVERSARY</h1>
+    <p id="text">December 26, 2025\n\nHi my love.\n\nThis isn’t just a message.\nIt’s a journey — one only you can finish.\n\nFive moments.\nFive pieces of us.\n\nReady? 💕</p>
+    <div class="choices" id="choices">
+      <button id="startBtn">👉 Begin the Hunt</button>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let stage = 0;
+
+      const stages = [
+        {
+          title: "🔐 The Beginning",
+          text: "Before everything else,\nbefore feelings had names,\nbefore we knew what we’d become…\n\nWhere did we first see each other?",
+          choices: ["Instagram", "Omegle", "TikTok", "A group chat"],
+          message: "That screen changed my life forever.\n\nOut of everyone in the world,\nthat random moment brought me you.\n\nI didn’t know it then,\nbut that was the day I met\nthe girl who would become my girlfriend,\nmy comfort,\nmy favorite person.",
+          wrongAnswers: ["Instagram", "TikTok", "A group chat"]
+        },
+        {
+          title: "🌌 Effortless",
+          text: "From that day on,\nwe didn’t drift apart…\n\nWe chose each other again and again.\n\nWhat did we do almost every single day after we met?",
+          choices: ["Text once in a while", "Play games only", "Call / Talk / FaceTime", "Drift apart"],
+          message: "Every call felt natural.\n\nLike we had known each other for years,\neven though it had barely been days.\n\nTalking to you never felt forced —\nit felt like home.\n\nThat’s when I knew you were special. 💗",
+          wrongAnswers: ["Text once in a while", "Play games only", "Drift apart"]
+        },
+        {
+          title: "🌷 Us Against Everything",
+          text: "Things didn’t happen perfectly.\nLife never does.\n\nBut somehow,\neven the unexpected worked out.\n\nWhat did we do together — no matter what?",
+          choices: ["Give up", "Walk away", "Stayed together / Chose each other", "Pretend it didn’t matter"],
+          message: "Even when things didn’t go as planned,\nwe stayed strong.\n\nWe didn’t break —\nwe grew closer.\n\nBecause with you,\nI don’t fear the future.\n\nI’m excited for it. 🌅",
+          wrongAnswers: ["Give up", "Walk away", "Pretend it didn’t matter"]
+        },
+        {
+          title: "🎉 Open Your Gift",
+          text: "One last thing…",
+          choices: ["💝 Open Your Anniversary Message"],
+          message: `Happy 4 months, my love.\n\nI will never forget the day we met on Omegle,\nbecause that was the day my life changed completely.\n\nThat was the day I met the girl\nI never could’ve imagined I’d be lucky enough to date.\n\nI can’t tell you how happy I am to have you.\nHow grateful I am that you chose me.\n\nYou gave me something I didn’t even realize\nI had been missing my whole life —\nhope, love, and a reason to keep going.\n\nBecause of you,\nI’m on a better path than I ever planned,\nand this time…\nit’s not just for me.\n\nIt’s for us.\n\nI love you so much, baby.\nAlways. 💖`
+        },
+        {
+          title: "💌 A Deeper Note",
+          text: "Before we end this journey…",
+          choices: ["💖 Read Your Deeper Letter"],
+          message: `My love,\n\nI want you to know that every moment with you is a treasure. The way you make me laugh, the way you listen, the way you care — it all reminds me that true love exists.\n\nI think about our first day on Omegle, and I realize how fate brought us together, how every small choice led to this incredible bond we share.\n\nYou inspire me to be a better person, to dream bigger, and to embrace life fully. With you, even ordinary days feel magical.\n\nI promise to always cherish you, support you, and love you more deeply with each passing day.\n\nForever grateful to have you, my special girl. 💖` 
+        },
+        {
+          title: "💖 Beyond Words",
+          text: "One more thing…",
+          choices: ["💌 Read the Final Love Letter"],
+          message: `My dearest,\n\nThere are depths of love I never knew existed until you walked into my life. Each heartbeat, every thought, every moment is intertwined with gratitude for you.\n\nI appreciate your patience, your kindness, your laughter, and your unwavering support in ways I cannot fully capture with words. You’ve shown me levels of love and connection that I never imagined humans could reach.\n\nEvery day with you is a revelation, a profound reminder that love is limitless and transformative. You are my heart, my soul, my inspiration — my everything.\n\nI love you more than words, more than time, more than I ever thought possible. Always and forever. 💖` 
+        }
+      ];
+
+      const startBtn = document.getElementById('startBtn');
+      const titleEl = document.getElementById('title');
+      const textEl = document.getElementById('text');
+      const choicesEl = document.getElementById('choices');
+
+      function renderStage() {
+        const s = stages[stage];
+        titleEl.textContent = s.title;
+        textEl.textContent = s.text;
+        choicesEl.innerHTML = '';
+        s.choices.forEach(choice => {
+          const btn = document.createElement('button');
+          btn.textContent = choice;
+          btn.addEventListener('click', () => showMessage(choice, s));
+          choicesEl.appendChild(btn);
+        });
+      }
+
+      function showMessage(selectedChoice, stageObj) {
+        if(stageObj.wrongAnswers && stageObj.wrongAnswers.includes(selectedChoice)) {
+          alert('Oops! That’s not quite right. Try again!');
+          return;
+        }
+        textEl.textContent = stageObj.message;
+        choicesEl.innerHTML = '';
+        const nextBtn = document.createElement('button');
+        nextBtn.textContent = stage === stages.length - 1 ? '💖 The End 💖' : '✨ Continue';
+        nextBtn.className = 'next';
+        nextBtn.addEventListener('click', () => {
+          stage++;
+          if (stage < stages.length) renderStage();
+        });
+        choicesEl.appendChild(nextBtn);
+      }
+
+      startBtn.addEventListener('click', renderStage);
+    });
+  </script>
+</body>
+</html>
